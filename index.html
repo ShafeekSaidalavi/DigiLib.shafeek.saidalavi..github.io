@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Library - Learn & Achieve</title>
+    <meta name="description"
+        content="A comprehensive digital library for students from Early Learning to University level, with reading tracking and achievement rewards.">
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo-icon">📚</div>
+                <h1 class="brand-name">ReadQuest</h1>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-view="library">Library</button>
+                <button class="nav-btn" data-view="achievements">Achievements</button>
+                <button class="nav-btn" data-view="profile">My Profile</button>
+                <button class="nav-btn" data-view="leaderboard">Leaderboard</button>
+            </div>
+            <div class="nav-profile">
+                <div class="profile-avatar" id="user-avatar">🎓</div>
+                <span class="profile-name" id="user-name">Student</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Library View -->
+        <section class="view active" id="library-view">
+            <div class="view-header">
+                <h2 class="view-title">Explore Our Collection</h2>
+                <p class="view-subtitle">Discover books tailored to your learning level</p>
+            </div>
+
+            <!-- Level Selector -->
+            <div class="level-selector">
+                <button class="level-btn active" data-level="all">
+                    <span class="level-icon">🌟</span>
+                    <span class="level-name">All Levels</span>
+                </button>
+                <button class="level-btn" data-level="early">
+                    <span class="level-icon">🧸</span>
+                    <span class="level-name">Early Learning</span>
+                </button>
+                <button class="level-btn" data-level="elementary">
+                    <span class="level-icon">🎨</span>
+                    <span class="level-name">Elementary</span>
+                </button>
+                <button class="level-btn" data-level="middle">
+                    <span class="level-icon">🚀</span>
+                    <span class="level-name">Middle School</span>
+                </button>
+                <button class="level-btn" data-level="high">
+                    <span class="level-icon">🔬</span>
+                    <span class="level-name">High School</span>
+                </button>
+                <button class="level-btn" data-level="university">
+                    <span class="level-icon">🎓</span>
+                    <span class="level-name">University</span>
+                </button>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-container">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Search books by title, author, or category...">
+                </div>
+                <select class="category-filter" id="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="fiction">Fiction</option>
+                    <option value="science">Science</option>
+                    <option value="history">History</option>
+                    <option value="math">Mathematics</option>
+                    <option value="literature">Literature</option>
+                    <option value="art">Art & Creativity</option>
+                    <option value="technology">Technology</option>
+                </select>
+            </div>
+
+            <!-- Books Grid -->
+            <div class="books-grid" id="books-grid">
+                <!-- Books will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Achievements View -->
+        <section class="view" id="achievements-view">
+            <div class="view-header">
+                <h2 class="view-title">Your Achievements</h2>
+                <p class="view-subtitle">Unlock badges by reading more books!</p>
+            </div>
+
+            <!-- Achievement Stats -->
+            <div class="achievement-stats">
+                <div class="stat-card stat-primary">
+                    <div class="stat-icon">📖</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="books-read">0</span>
+                        <span class="stat-label">Books Read</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-secondary">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="total-points">0</span>
+                        <span class="stat-label">Points Earned</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-tertiary">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="badges-earned">0</span>
+                        <span class="stat-label">Badges Unlocked</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-quaternary">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-content">
+                        <span class="stat-value" id="reading-streak">0</span>
+                        <span class="stat-label">Day Streak</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges Grid -->
+            <div class="badges-section">
+                <h3 class="section-title">Badge Collection</h3>
+                <div class="badges-grid" id="badges-grid">
+                    <!-- Badges will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Recent Achievements -->
+            <div class="recent-achievements">
+                <h3 class="section-title">Recent Achievements</h3>
+                <div class="achievement-list" id="achievement-list">
+                    <div class="empty-state">
+                        <span class="empty-icon">🎯</span>
+                        <p>Start reading to unlock achievements!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile View -->
+        <section class="view" id="profile-view">
+            <div class="view-header">
+                <h2 class="view-title">My Profile</h2>
+                <p class="view-subtitle">Track your reading journey</p>
+            </div>
+
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar-large">🎓</div>
+                        <div class="profile-info">
+                            <h3 class="profile-username" id="profile-username">Student Reader</h3>
+                            <p class="profile-level" id="profile-level">Early Learning</p>
+                            <div class="profile-badges">
+                                <span class="mini-badge">📚 Reader</span>
+                                <span class="mini-badge">⭐ Explorer</span>
+                            </div>
+                        </div>
+                        <button class="edit-profile-btn" id="edit-profile-btn">Edit Profile</button>
+                    </div>
+
+                    <!-- Reading Progress -->
+                    <div class="reading-progress">
+                        <h4 class="progress-title">Reading Progress</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="reading-progress-fill" style="width: 0%"></div>
+                        </div>
+                        <p class="progress-text" id="progress-text">0 / 10 books to next level</p>
+                    </div>
+
+                    <!-- Currently Reading -->
+                    <div class="currently-reading">
+                        <h4 class="section-title">Currently Reading</h4>
+                        <div class="current-books" id="current-books">
+                            <div class="empty-state">
+                                <span class="empty-icon">📖</span>
+                                <p>Start reading a book from the library!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reading History -->
+                    <div class="reading-history">
+                        <h4 class="section-title">Reading History</h4>
+                        <div class="history-list" id="history-list">
+                            <div class="empty-state">
+                                <span class="empty-icon">📜</span>
+                                <p>Your reading history will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard View -->
+        <section class="view" id="leaderboard-view">
+            <div class="view-header">
+                <h2 class="view-title">Leaderboard</h2>
+                <p class="view-subtitle">Top readers of the month</p>
+            </div>
+
+            <!-- Leaderboard Filters -->
+            <div class="leaderboard-filters">
+                <button class="filter-btn active" data-period="month">This Month</button>
+                <button class="filter-btn" data-period="week">This Week</button>
+                <button class="filter-btn" data-period="alltime">All Time</button>
+            </div>
+
+            <!-- Leaderboard List -->
+            <div class="leaderboard-list" id="leaderboard-list">
+                <!-- Leaderboard items will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Book Modal -->
+    <div class="modal" id="book-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">×</button>
+            <div class="book-detail">
+                <div class="book-detail-cover" id="modal-book-cover"></div>
+                <div class="book-detail-info">
+                    <span class="book-detail-category" id="modal-book-category"></span>
+                    <h3 class="book-detail-title" id="modal-book-title"></h3>
+                    <p class="book-detail-author" id="modal-book-author"></p>
+                    <div class="book-detail-meta">
+                        <span class="meta-item"><span class="meta-icon">📄</span><span id="modal-book-pages"></span>
+                            pages</span>
+                        <span class="meta-item"><span class="meta-icon">⏱️</span><span id="modal-book-time"></span> min
+                            read</span>
+                        <span class="meta-item"><span class="meta-icon">⭐</span><span id="modal-book-points"></span>
+                            points</span>
+                    </div>
+                    <p class="book-detail-description" id="modal-book-description"></p>
+                    <div class="book-detail-actions">
+                        <button class="action-btn primary" id="start-reading-btn">Start Reading</button>
+                        <button class="action-btn secondary" id="mark-complete-btn">Mark as Complete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Edit Modal -->
+    <div class="modal" id="profile-edit-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-small">
+            <button class="modal-close" id="profile-modal-close">×</button>
+            <h3 class="modal-title">Edit Profile</h3>
+            <form class="edit-form" id="edit-form">
+                <div class="form-group">
+                    <label for="edit-username">Name</label>
+                    <input type="text" id="edit-username" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="edit-level">Education Level</label>
+                    <select id="edit-level">
+                        <option value="early">Early Learning</option>
+                        <option value="elementary">Elementary</option>
+                        <option value="middle">Middle School</option>
+                        <option value="high">High School</option>
+                        <option value="university">University</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-avatar">Avatar</label>
+                    <div class="avatar-selector">
+                        <button type="button" class="avatar-option" data-avatar="🎓">🎓</button>
+                        <button type="button" class="avatar-option" data-avatar="👨‍🎓">👨‍🎓</button>
+                        <button type="button" class="avatar-option" data-avatar="👩‍🎓">👩‍🎓</button>
+                        <button type="button" class="avatar-option" data-avatar="📚">📚</button>
+                        <button type="button" class="avatar-option" data-avatar="🦊">🦊</button>
+                        <button type="button" class="avatar-option" data-avatar="🐼">🐼</button>
+                        <button type="button" class="avatar-option" data-avatar="🦁">🦁</button>
+                        <button type="button" class="avatar-option" data-avatar="🐨">🐨</button>
+                    </div>
+                </div>
+                <button type="submit" class="action-btn primary full-width">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Achievement Notification -->
+    <div class="achievement-notification" id="achievement-notification">
+        <div class="notification-content">
+            <span class="notification-icon">🏆</span>
+            <div class="notification-text">
+                <strong class="notification-title"></strong>
+                <p class="notification-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
